@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company App</title>
+  <link rel="manifest" href="/manifest.json">
+  
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script>
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(function(OneSignal) {
+      OneSignal.init({
+        appId: "YOUR-ONESIGNAL-APP-ID-HERE",
+      });
+    });
+  </script>
+</head>
+<body>
+  <h1>Data Transparency App</h1>
+  <div id="data-container">Loading data from Sheets...</div>
+
+  <script>
+    const GAS_URL = "YOUR_GAS_WEB_APP_URL_HERE";
+
+    async function fetchData() {
+      try {
+        const response = await fetch(GAS_URL, { redirect: 'follow' });
+        const json = await response.json();
+        document.getElementById('data-container').innerText = JSON.stringify(json.data);
+      } catch (err) {
+        console.error("Fetch error:", err);
+      }
+    }
+
+    fetchData();
+  </script>
+</body>
+</html>
